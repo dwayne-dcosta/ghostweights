@@ -1,0 +1,93 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\title{GhostWeights: Lossless BF16 Byte-Plane Block Indexing and Zero-Persistence Volatile RAM Mounting for Edge and Containerized LLMs}
+
+\author{
+\IEEEauthorblockN{Dwayne Dcosta}
+\IEEEauthorblockA{\textit{Independent Researcher} \\
+Goa, India \\
+\texttt{dwayne69367@gmail.com}}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Deploying open-weight Large Language Models (LLMs) on resource-constrained edge workstations and ephemeral container runtimes introduces severe non-volatile storage bloat and cold-start duplication. Standard serialization formats such as \texttt{.safetensors} store multi-gigabyte \texttt{BF16} parameter matrices uncompressed on disk, while general-purpose monolithic archives (\texttt{.tar.zst}, \texttt{.zip}) break $O(1)$ random-access tensor slicing and force full-file decompression onto NVMe SSDs prior to execution. We present \textbf{GhostWeights}, a cross-platform, zero-dependency storage daemon and ephemeral runtime written in Go. GhostWeights introduces the \texttt{GW02} indexed block container format, which partitions model weights into independent $4\,\text{MiB}$ blocks and applies lossless \textbf{BF16/FP16 Byte-Plane Splitting}---separating low-entropy exponent bytes from high-entropy mantissa bytes prior to entropy coding. At runtime, GhostWeights exposes an HTTP Byte-Range and memory-mapped virtual block stream backed by a bounded $16 \times 4\,\text{MiB}$ ($\approx 64\,\text{MiB}$) Least-Recently-Used (LRU) volatile RAM cache, concluding with an automated \textbf{Ghost Wipe} upon process termination or \texttt{SIGINT}. Evaluated across four distinct open-weight model families (\textit{Google Gemma 3}, \textit{Meta Llama 3.2}, \textit{Alibaba Qwen 2.5}, and \textit{HuggingFace SmolLM2}), GhostWeights achieves a consistent \textbf{28.92\%--29.04\% lossless compression ratio} on \texttt{BF16} weights, packs at \textbf{509.8\,MB/s}, serves cold tail-block slices in \textbf{28.69\,ms} (\textbf{0.43\,ms} warm LRU hit), and guarantees a strict \textbf{0-byte} post-exit disk footprint.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Large Language Models, Edge AI, Lossless Tensor Compression, BF16 Byte-Plane Splitting, Ephemeral Containers, Zero-Copy Virtual Storage
+\end{IEEEkeywords}
+
+\section{Introduction}
+The proliferation of open-weight Large Language Models (LLMs) has shifted inference workloads from centralized cloud clusters toward local workstations, edge servers, and short-lived container pipelines \cite{team2025gemma3,grattafiori2024llama3,yang2024qwen25,allal2025smollm2}. Despite rapid advances in quantization \cite{gerganov2023llamacpp}, full-precision \texttt{BF16} and \texttt{FP16} checkpoints stored in Hugging Face \texttt{.safetensors} format \cite{wolf2023safetensors} remain the canonical baseline for fine-tuning, evaluation, and multi-adapter serving.
+
+However, current LLM storage and container mounting workflows suffer from three structural bottlenecks:
+\begin{enumerate}
+    \item \textbf{NVMe Storage Bloat \& Wear:} Uncompressed \texttt{BF16} checkpoints consume $2\,\text{bytes}$ per parameter, rapidly exhausting local SSD capacity when switching across multiple foundation model families.
+    \item \textbf{Loss of Random Access in Monolithic Archives:} Compressing weights with standard stream compressors such as \texttt{zstd} \cite{collet2016zstd} or \texttt{gzip} destroys byte-offset addressability, forcing runtimes to extract the entire multi-gigabyte archive to disk before reading specific tensor headers or layers.
+    \item \textbf{Container Layer Duplication \& Persistence:} Mounting model weights into ephemeral Docker containers frequently copies artifacts into writable overlay filesystems or leaves residual unencrypted weights on host storage after container teardown.
+\end{enumerate}
+
+To resolve these bottlenecks simultaneously, we design and implement \textbf{GhostWeights} (\texttt{v1.1.0}), a zero-dependency Go daemon, CLI toolkit, and Python SDK. Rather than treating model checkpoints as opaque byte streams, GhostWeights exploits the bit-level structure of IEEE/Brain floating-point weights within independently addressable $4\,\text{MiB}$ blocks (\texttt{GW02}), serving tensor slices directly from volatile RAM and erasing all transient state on exit.
+
+\section{System Architecture \& GW02 Format}
+GhostWeights operates across three decoupled architectural layers: (1) an offline/atomic block encoder (\texttt{GW02}), (2) a zero-copy volatile virtual mount server, and (3) a signal-trapped lifecycle supervisor.
+
+\subsection{Information-Theoretic Basis of BF16 Byte-Plane Splitting}
+A 16-bit Brain Floating-Point (\texttt{BF16}) parameter $w_i$ consists of $1$ sign bit $s_i$, an $8$-bit biased exponent $e_i \in \{0,\dots,255\}$, and a $7$-bit significand (mantissa) $m_i$. In little-endian memory layout, consecutive parameters interleave low-order sign/mantissa bytes $L_i = (s_i \ll 7) \mid m_i$ with high-order exponent bytes $H_i = e_i$:
+\begin{equation}
+    B = [L_0, H_0, L_1, H_1, \dots, L_{n-1}, H_{n-1}].
+\end{equation}
+
+Because trained neural network weights cluster tightly around zero with small variance, the exponent plane $H = [H_0, \dots, H_{n-1}]$ exhibits low Shannon entropy ($H(E) \approx 2.1\,\text{bits/byte}$), whereas the mantissa plane $L = [L_0, \dots, L_{n-1}]$ approximates uniform noise ($H(M) \approx 7.95\,\text{bits/byte}$). Interleaving $L_i$ and $H_i$ disrupts LZ77 sliding-window match lengths in standard compressors.
+
+For each $4\,\text{MiB}$ chunk ($N = 4{,}194{,}304\,\text{bytes}$, $n = N/2$ parameters), GhostWeights applies an invertible byte-plane permutation $\pi: \{0,1\}^N \to \{0,1\}^N$:
+\begin{equation}
+    \pi(B) = \underbrace{[L_0, L_1, \dots, L_{n-1}]}_{\text{Plane 0: Mantissa/Sign}} \;\Vert\; \underbrace{[H_0, H_1, \dots, H_{n-1}]}_{\text{Plane 1: Exponent}}.
+\end{equation}
+This bijective split groups all $2\,\text{MiB}$ of low-entropy exponent bytes contiguously before entropy coding, achieving near-optimal lossless compression without altering a single bit upon inverse reconstruction $\pi^{-1}$.
+
+\subsection{GW02 Binary Layout \& Adaptive Raw Fallback}
+A packed \texttt{.gw} archive begins with a fixed $32\,\text{byte}$ binary header (\texttt{GW02} magic identifier, block size $S_b = 4\,\text{MiB}$, original byte length $L_{\text{orig}}$, and block count $K = \lceil L_{\text{orig}} / S_b \rceil$), followed by a $K \times 24\,\text{byte}$ random-access descriptor table storing each block's compressed offset, compressed length, uncompressed length, and mode flag:
+\begin{itemize}
+    \item \texttt{FlagBytePlaneZlib} (\texttt{0x02}): Applied when $\pi(B)$ reduces block size below $98\%$ of $S_b$ (all \texttt{BF16/FP16} floating-point tensors).
+    \item \texttt{FlagRaw} (\texttt{0x01}): Automatic pass-through fallback when a block exhibits high entropy across both planes (such as pre-quantized 4-bit \texttt{Q4\_K\_M} GGUF weights), preventing negative compression inflation and eliminating decompression overhead on already quantized blocks.
+\end{itemize}
+The destructive \texttt{shrink} command writes to a staging artifact (\texttt{<out>.gw.tmp}), verifies the \texttt{GW02} header and block table integrity, atomically renames the artifact, and unlinks the uncompressed source file.
+
+\subsection{Bounded Volatile RAM LRU \& Automated Ghost Wipe}
+When invoked via \texttt{ghostweights run} or \texttt{ghostweights container}, the daemon maps only the \texttt{GW02} index table into memory and launches a loopback HTTP/1.1 Range server (and platform-native virtual mount adapter on macOS, Linux \texttt{/dev/shm}, and Windows).
+
+To guarantee constant $O(1)$ memory overhead independent of model scale (up to a $16\,\text{PB}$ theoretical index ceiling), GhostWeights maintains a thread-safe $16$-slot LRU cache ($16 \times 4\,\text{MiB} = 64\,\text{MiB}$ maximum payload). When a consumer requests an arbitrary byte interval $[a, b]$, the runtime resolves the overlapping block indices $\lfloor a / S_b \rfloor \dots \lfloor b / S_b \rfloor$, decompresses and unshuffles via $\pi^{-1}$ only uncached blocks, and streams the exact requested slice. Upon workload exit or \texttt{SIGINT}/\texttt{SIGTERM}, the supervisor zeroes all cached RAM buffers, tears down the virtual mount and container namespace, and leaves \textbf{0 bytes} on disk.
+
+\section{Experimental Evaluation}
+We evaluate GhostWeights (\texttt{v1.1.0}, compiled with Go 1.23) on an Apple Silicon workstation (macOS arm64, NVMe SSD) across two dimensions: (1) cross-architecture lossless compression ratios on real Hugging Face checkpoints, and (2) packing throughput, random-access tail latency, and memory scaling.
+
+\subsection{Cross-Architecture Compression Across Four LLM Families}
+To verify that \texttt{GW02} byte-plane splitting generalizes without architectural bias, we benchmark eight distinct checkpoints spanning four independent model families---\textit{Google Gemma 3} \cite{team2025gemma3}, \textit{Meta Llama 3.2} \cite{grattafiori2024llama3}, \textit{Alibaba Qwen 2.5} \cite{yang2024qwen25}, and \textit{HuggingFace SmolLM2} \cite{allal2025smollm2}---across both uncompressed \texttt{BF16 .safetensors} and 4-bit quantized \texttt{Q4\_K\_M .gguf} formats.
+
+\begin{table}[t]
+\centering
+\caption{Verified Lossless Compression \& Post-Exit Footprint Across Four Open-Weight LLM Families}
+\label{tab:benchmarks}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
