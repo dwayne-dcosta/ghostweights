@@ -302,7 +302,7 @@ with load("model.gw") as model:
             <Heart className="h-6 w-6 text-rose-400" />
             <h3 className="mt-4 text-xl font-bold text-white">Sponsor Open-Source</h3>
             <p className="mt-2 text-sm text-slate-400">MIT-licensed and free for developers. Support ongoing development on GitHub Sponsors.</p>
-            <a href="https://github.com/dwayne-dcosta/ghostweights" target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2 text-sm font-medium text-slate-200">Sponsor on GitHub</a>
+            <a href="https://github.com/sponsors/dwayne-dcosta" target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2 text-sm font-medium text-slate-200">Sponsor on GitHub</a>
           </div>
         </div>
       </section>
