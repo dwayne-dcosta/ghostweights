@@ -57,28 +57,28 @@ make test
 ### 2. Core Commands
 ```bash
 # Non-destructive lossless compression (keeps original file)
-./bin/ghostweights pack model.safetensors qwen.gw
+./bin/ghostweights pack model.safetensors model.gw
 
 # Compress, verify block integrity, and remove uncompressed source to reclaim disk space
-./bin/ghostweights shrink model.safetensors qwen.gw
+./bin/ghostweights shrink model.safetensors model.gw
 
 # Inspect GW02 header & compression stats
-./bin/ghostweights inspect qwen.gw
+./bin/ghostweights inspect model.gw
 
 # Mount virtually in RAM for local processes (wipes on exit)
-./bin/ghostweights run qwen.gw -- bash -c 'curl -s -r 0-4095 $GHOSTWEIGHTS_URL | wc -c'
+./bin/ghostweights run model.gw -- bash -c 'curl -s -r 0-4095 $GHOSTWEIGHTS_URL | wc -c'
 
 # Spin up an ephemeral Docker container wired to host RAM stream (destroys container + mount on exit)
-./bin/ghostweights container qwen.gw python:3.11-slim -- python3 -c "import os; print(os.environ['GHOSTWEIGHTS_URL'])"
+./bin/ghostweights container model.gw python:3.11-slim -- python3 -c "import os; print(os.environ['GHOSTWEIGHTS_URL'])"
 ```
 
 ### 3. Python Context Manager SDK
 ```python
 from sdk.python import load, pack
 
-pack("model.safetensors", "qwen.gw")
+pack("model.safetensors", "model.gw")
 
-with load("qwen.gw") as model:
+with load("model.gw") as model:
     # Stream exact tensor byte slices directly from volatile RAM
     header_bytes = model.read_range(0, 4095)
 # Ghost Wipe triggers automatically here

@@ -242,13 +242,13 @@ export default function App() {
           </div>
           <div className="rounded-2xl border border-slate-800 bg-[#090d16] p-6 font-mono text-sm text-slate-300 overflow-x-auto">
             {activeTab === 'cli' ? (
-              <pre>{`ghostweights shrink model.safetensors qwen.gw
-ghostweights container qwen.gw python:3.11-slim -- python3 infer.py
-ghostweights inspect qwen.gw`}</pre>
+              <pre>{`ghostweights shrink model.safetensors model.gw
+ghostweights container model.gw python:3.11-slim -- python3 infer.py
+ghostweights inspect model.gw`}</pre>
             ) : (
               <pre>{`from sdk.python import load, pack
-pack("model.safetensors", "qwen.gw")
-with load("qwen.gw") as model:
+pack("model.safetensors", "model.gw")
+with load("model.gw") as model:
     header = model.read_range(0, 4095)`}</pre>
             )}
           </div>
