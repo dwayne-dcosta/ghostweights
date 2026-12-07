@@ -91,3 +91,57 @@ To verify that \texttt{GW02} byte-plane splitting generalizes without architectu
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{llrrrr}
 \toprule
+\textbf{Model Family \& Artifact} & \textbf{Format} & \textbf{Original Size} & \textbf{Packed \texttt{.gw}} & \textbf{Net Saved} & \textbf{Exit Disk} \\
+\midrule
+Gemma-3-1B-IT (Google) & \texttt{BF16} & 2.00\,GB & 1.42\,GB & \textbf{28.96\%} & \textbf{0\,B} \\
+Gemma-3-1B-IT (Google) & \texttt{Q4\_K\_M} & 806\,MB & 801\,MB & 0.66\% & \textbf{0\,B} \\
+\midrule
+Llama-3.2-1B-Instruct (Meta) & \texttt{BF16} & 2.47\,GB & 1.75\,GB & \textbf{29.02\%} & \textbf{0\,B} \\
+Llama-3.2-1B-Instruct (Meta) & \texttt{Q4\_K\_M} & 808\,MB & 803\,MB & 0.62\% & \textbf{0\,B} \\
+\midrule
+Qwen2.5-1.5B-Instruct (Alibaba) & \texttt{BF16} & 3.09\,GB & 2.19\,GB & \textbf{28.92\%} & \textbf{0\,B} \\
+Qwen2.5-1.5B-Instruct (Alibaba) & \texttt{Q4\_K\_M} & 1.12\,GB & 1.11\,GB & 0.40\% & \textbf{0\,B} \\
+\midrule
+SmolLM2-360M-Instruct (HF) & \texttt{BF16} & 724\,MB & 514\,MB & \textbf{29.04\%} & \textbf{0\,B} \\
+SmolLM2-360M-Instruct (HF) & \texttt{Q4\_K\_M} & 271\,MB & 270\,MB & 0.40\% & \textbf{0\,B} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As shown in Table~\ref{tab:benchmarks}, GhostWeights achieves an invariant \textbf{28.92\%--29.04\%} ($\mu = 28.99\%, \sigma = 0.05\%$) lossless storage reduction across all four \texttt{BF16} architectures, reclaiming $210.1\,\text{MB}$ to $892.9\,\text{MB}$ per checkpoint while preserving bit-exact SHA-256 reconstruction. On pre-quantized \texttt{Q4\_K\_M} GGUFs, the adaptive \texttt{FlagRaw} fallback avoids inflation ($0.40\%\text{--}0.66\%$ net savings) while still providing virtual RAM mounting and Ghost Wipe lifecycle isolation.
+
+\subsection{Throughput, Random-Access Latency \& Memory Ceiling}
+We next measure encoding speed and HTTP Range slice latency on a $256\,\text{MiB}$ ($64 \times 4\,\text{MiB}$ blocks) \texttt{BF16} tensor volume:
+
+\begin{table}[t]
+\centering
+\caption{Runtime Throughput, Random-Access Slice Latency \& Cache Footprint}
+\label{tab:latency}
+\begin{tabularx}{\columnwidth}{Xr}
+\toprule
+\textbf{Systems Performance Metric} & \textbf{Measured Value} \\
+\midrule
+\texttt{GW02} Byte-Plane Packing Throughput & \textbf{509.8\,MB/s} \\
+Cold Tail-Block Slice Latency ($4\,\text{KiB}$ read at $252\,\text{MiB}$ offset) & \textbf{28.69\,ms} \\
+Warm LRU Cache Hit Latency (subsequent $4\,\text{KiB}$ read in block) & \textbf{0.43\,ms} \\
+Maximum LRU Cache Memory Overhead ($16 \times 4\,\text{MiB}$ blocks) & \textbf{64.0\,MiB} ($O(1)$) \\
+Residual NVMe Disk Footprint Post-Ghost-Wipe & \textbf{0\,Bytes} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:latency} highlights the core advantage of $4\,\text{MiB}$ block indexing over monolithic archives: reading a $4\,\text{KiB}$ tensor slice at the tail of a compressed model requires only \textbf{28.69\,ms} on a cold cache miss (decompressing and unshuffling a single $4\,\text{MiB}$ block) and \textbf{0.43\,ms} on subsequent warm hits within that block.
+
+\section{Related Work}
+\textbf{Safetensors \& GGUF:} Hugging Face \texttt{safetensors} \cite{wolf2023safetensors} enables zero-copy \texttt{mmap} loading but stores floating-point tensors uncompressed. \texttt{llama.cpp} \cite{gerganov2023llamacpp} reduces footprint via lossy quantization (\texttt{Q4\_K\_M}), whereas GhostWeights is strictly lossless and preserves original \texttt{BF16} precision.
+
+\textbf{Neural Weight Compression:} ZipNN \cite{hershcovitch2024zipnn} demonstrates lossless floating-point exponent separation for model distribution. GhostWeights extends byte-plane splitting into an integrated local/containerized virtual block runtime with bounded $64\,\text{MiB}$ LRU caching and automated volatile memory wiping.
+
+\section{Conclusion \& Open-Source Artifact}
+GhostWeights bridges lossless floating-point tensor compression with zero-persistence ephemeral execution. By pairing \texttt{GW02} \texttt{BF16} byte-plane splitting with a bounded $64\,\text{MiB}$ volatile RAM LRU stream and automated Ghost Wipe teardown, GhostWeights reduces \texttt{BF16} storage requirements by $\approx 29\%$ across major LLM families while eliminating residual disk footprints. Source code, cross-platform binaries, and automated CI verification suites are openly available at \url{https://github.com}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
