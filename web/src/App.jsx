@@ -7,7 +7,14 @@ import {
 export default function App() {
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState('cli');
-  const [simState, setSimState] = useState('idle');
+  const SIM_MODELS = [
+    { id: "gemma3", label: "Gemma-3-1B", file: "gemma-3-1b.gw", orig: "2.00 GB", packed: "1.42 GB", saved: "28.96%" },
+    { id: "llama3", label: "Llama-3.2-1B", file: "llama-3.2-1b.gw", orig: "2.47 GB", packed: "1.75 GB", saved: "29.02%" },
+    { id: "qwen25", label: "Qwen2.5-1.5B", file: "qwen2.5-1.5b.gw", orig: "3.09 GB", packed: "2.19 GB", saved: "28.92%" },
+    { id: "smollm2", label: "SmolLM2-360M", file: "smollm2-360m.gw", orig: "724 MB", packed: "514 MB", saved: "29.04%" },
+  ];
+  const [selectedModel, setSelectedModel] = useState(SIM_MODELS[0]);
+  const [simState, setSimState] = useState("idle");
 
   const installCmd = 'go install github.com/dwayne-dcosta/ghostweights/cli@v1.1.0';
 
@@ -55,7 +62,7 @@ export default function App() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-            Compress Hugging Face weights up to <strong className="text-slate-200">28.9% smaller</strong> with lossless BF16 byte-plane indexing, stream 4MB blocks directly in volatile RAM, and execute an automated <strong className="text-cyan-300">Ghost Wipe</strong> on exit.
+            Compress Hugging Face weights up to <strong className="text-slate-200">29% smaller</strong> with lossless BF16 byte-plane indexing, stream 4MB blocks directly in volatile RAM, and execute an automated <strong className="text-cyan-300">Ghost Wipe</strong> on exit.
           </p>
           <div className="mx-auto mt-10 flex max-w-xl items-center justify-between rounded-xl border border-slate-800 bg-slate-950/90 px-4 py-3 font-mono text-sm">
             <div className="flex items-center gap-3 overflow-x-auto text-slate-300">
@@ -82,11 +89,28 @@ export default function App() {
           </div>
           <div className="rounded-2xl border border-slate-800 bg-[#090d16] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
-              <div className="flex items-center gap-3">
-                <Terminal className="h-5 w-5 text-cyan-400" />
-                <span className="font-mono text-sm text-slate-300">
-                  ghostweights container qwen2.5-1.5b.gw inference-worker
-                </span>
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {SIM_MODELS.map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => { setSelectedModel(m); setSimState("idle"); }}
+                      className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                        selectedModel.id === m.id
+                          ? "border-cyan-500/60 bg-cyan-500/15 text-cyan-300"
+                          : "border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-3">
+                  <Terminal className="h-5 w-5 text-cyan-400" />
+                  <span className="font-mono text-sm text-slate-300">
+                    ghostweights container {selectedModel.file} inference-worker
+                  </span>
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -112,8 +136,8 @@ export default function App() {
                   <span>1. Packed Archive (.gw)</span>
                   <HardDrive className="h-4 w-4 text-cyan-400" />
                 </div>
-                <div className="mt-3 text-2xl font-bold text-white">2.19 GB</div>
-                <p className="mt-1 text-xs text-emerald-400">28.92% smaller than 3.09 GB BF16 source</p>
+                <div className="mt-3 text-2xl font-bold text-white">{selectedModel.packed}</div>
+                <p className="mt-1 text-xs text-emerald-400">{selectedModel.saved} smaller than {selectedModel.orig} BF16 source</p>
               </div>
               <div className={`rounded-xl border p-5 transition-all ${simState === 'running' ? 'border-cyan-500/60 bg-cyan-950/20' : 'border-slate-800 bg-slate-900/60'}`}>
                 <div className="flex items-center justify-between text-xs font-medium uppercase text-slate-400">
