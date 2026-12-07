@@ -36,6 +36,8 @@ Tested across distinct LLM architectures (`BF16 .safetensors` and `Q4_K_M .gguf`
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `Gemma-3-1B-IT` | `BF16 .safetensors` | 1,999,811,208 B (2.00 GB) | 1,420,586,406 B (1.42 GB) | **28.96% (579.2 MB)** | **0 Bytes** |
 | `Gemma-3-1B-IT` | `Q4_K_M .gguf` | 806,058,272 B (806 MB) | 800,762,054 B (801 MB) | **0.66% (5.30 MB)** | **0 Bytes** |
+| `Llama-3.2-1B-Instruct` | `BF16 .safetensors` | 2,471,645,608 B (2.47 GB) | 1,754,300,409 B (1.75 GB) | **29.02% (717.3 MB)** | **0 Bytes** |
+| `Llama-3.2-1B-Instruct` | `Q4_K_M .gguf` | 807,694,464 B (808 MB) | 802,672,840 B (803 MB) | **0.62% (5.02 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `BF16 .safetensors` | 3,087,467,144 B (3.09 GB) | 2,194,548,819 B (2.19 GB) | **28.92% (892.9 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `Q4_K_M .gguf` | 1,117,320,736 B (1.12 GB) | 1,112,895,528 B (1.11 GB) | **0.40% (4.43 MB)** | **0 Bytes** |
 
