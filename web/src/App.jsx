@@ -307,8 +307,35 @@ with load("model.gw") as model:
         </div>
       </section>
 
-      <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
-        Built by Dwayne D&apos;costa • MIT License • Zero-Persistence Edge AI Infrastructure
+      <footer className="border-t border-slate-800/80 px-6 py-10 text-xs text-slate-400">
+        <div className="mx-auto max-w-5xl space-y-4">
+          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <p className="font-medium text-slate-300">
+              &copy; {new Date().getFullYear()} Dwayne D&apos;Costa &bull; Released under the{" "}
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-slate-600 hover:text-cyan-300"
+              >
+                MIT License
+              </a>
+            </p>
+            <div className="flex items-center gap-4">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-cyan-300">Source Code</a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-cyan-300">Sponsor</a>
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-cyan-300">Security &amp; Issues</a>
+            </div>
+          </div>
+          <div className="grid gap-3 border-t border-slate-800/60 pt-4 text-[11px] leading-relaxed text-slate-500 md:grid-cols-2">
+            <p>
+              <strong className="text-slate-400">Disclaimer:</strong> GhostWeights is provided &ldquo;as is&rdquo; without warranty of any kind. Always verify model SHA-256 checksums and maintain backups before running destructive <code className="font-mono text-slate-400">shrink</code> operations on source checkpoints.
+            </p>
+            <p>
+              <strong className="text-slate-400">Privacy Policy:</strong> This site collects zero personal data, uses zero third-party analytics or tracking cookies, and stores theme preferences strictly in your browser&apos;s local storage.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
