@@ -296,7 +296,7 @@ with load("model.gw") as model:
             <Container className="h-6 w-6 text-cyan-400" />
             <h3 className="mt-4 text-xl font-bold text-white">Enterprise &amp; Sovereign AI</h3>
             <p className="mt-2 text-sm text-slate-400">Partner with us for AES-GCM block encryption, Kubernetes CSI drivers, and direct VRAM streaming.</p>
-            <a href="https://github.com/dwayne-dcosta/ghostweights" target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300">Request Design Partnership</a>
+            <a href="mailto:dwayne68367@https://gmail.com" className="mt-6 inline-block rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300">Request Design Partnership</a>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-[#090d16] p-8">
             <Heart className="h-6 w-6 text-rose-400" />
