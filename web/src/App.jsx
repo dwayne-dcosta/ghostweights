@@ -203,7 +203,23 @@ export default function App() {
                   <td className="px-6 py-4 font-mono text-slate-300">Q4_K_M .gguf</td>
                   <td className="px-6 py-4">1.12 GB</td>
                   <td className="px-6 py-4">1.11 GB</td>
-                  <td className="px-6 py-4">0.40% (4.43 MB)</td>
+                  <td className="px-6 py-4 text-slate-300">0.40% (4.43 MB)</td>
+                  <td className="px-6 py-4 font-mono text-emerald-400">0 Bytes</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 font-medium text-white">SmolLM2-360M-Instruct</td>
+                  <td className="px-6 py-4 font-mono text-cyan-300">BF16 .safetensors</td>
+                  <td className="px-6 py-4">724 MB</td>
+                  <td className="px-6 py-4">514 MB</td>
+                  <td className="px-6 py-4 font-semibold text-emerald-400">29.04% (210.1 MB)</td>
+                  <td className="px-6 py-4 font-mono text-emerald-400">0 Bytes</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 font-medium text-white">SmolLM2-360M-Instruct</td>
+                  <td className="px-6 py-4 font-mono text-slate-300">Q4_K_M .gguf</td>
+                  <td className="px-6 py-4">271 MB</td>
+                  <td className="px-6 py-4">270 MB</td>
+                  <td className="px-6 py-4 text-slate-300">0.40% (1.08 MB)</td>
                   <td className="px-6 py-4 font-mono text-emerald-400">0 Bytes</td>
                 </tr>
               </tbody>

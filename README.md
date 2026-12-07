@@ -40,6 +40,8 @@ Tested across distinct LLM architectures (`BF16 .safetensors` and `Q4_K_M .gguf`
 | `Llama-3.2-1B-Instruct` | `Q4_K_M .gguf` | 807,694,464 B (808 MB) | 802,672,840 B (803 MB) | **0.62% (5.02 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `BF16 .safetensors` | 3,087,467,144 B (3.09 GB) | 2,194,548,819 B (2.19 GB) | **28.92% (892.9 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `Q4_K_M .gguf` | 1,117,320,736 B (1.12 GB) | 1,112,895,528 B (1.11 GB) | **0.40% (4.43 MB)** | **0 Bytes** |
+| `SmolLM2-360M-Instruct` | `BF16 .safetensors` | 723,674,912 B (724 MB) | 513,550,894 B (514 MB) | **29.04% (210.1 MB)** | **0 Bytes** |
+| `SmolLM2-360M-Instruct` | `Q4_K_M .gguf` | 270,590,880 B (271 MB) | 269,515,879 B (270 MB) | **0.40% (1.08 MB)** | **0 Bytes** |
 
 * **Constant ~64MB RAM Overhead:** The 16-block LRU cache (`16 × 4MB`) bounds memory overhead to ~64MB whether streaming a 1.5B or 70B+ parameter model (up to 16 PB theoretical ceiling).
 * **Lossless Byte-Plane Splitting:** Separates interleaved `BF16/FP16` exponent and mantissa bytes per 4MB chunk, delivering **~29% lossless compression** on floating-point tensors while falling back automatically on pre-quantized 4-bit GGUFs.
