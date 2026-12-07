@@ -30,10 +30,12 @@ GhostWeights eliminates NVMe SSD storage bloat and container cold-start duplicat
 
 ## Verified Hugging Face Benchmarks (Apple Silicon)
 
-Tested on **`Qwen/Qwen2.5-1.5B-Instruct`** (`BF16 .safetensors` and `Q4_K_M .gguf`):
+Tested across distinct LLM architectures (`BF16 .safetensors` and `Q4_K_M .gguf`):
 
 | Model Artifact | Format | Original Size | Packed `.gw` Size | Net Disk Saved | Post-Exit Footprint |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Gemma-3-1B-IT` | `BF16 .safetensors` | 1,999,811,208 B (2.00 GB) | 1,420,586,406 B (1.42 GB) | **28.96% (579.2 MB)** | **0 Bytes** |
+| `Gemma-3-1B-IT` | `Q4_K_M .gguf` | 806,058,272 B (806 MB) | 800,762,054 B (801 MB) | **0.66% (5.30 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `BF16 .safetensors` | 3,087,467,144 B (3.09 GB) | 2,194,548,819 B (2.19 GB) | **28.92% (892.9 MB)** | **0 Bytes** |
 | `Qwen2.5-1.5B-Instruct` | `Q4_K_M .gguf` | 1,117,320,736 B (1.12 GB) | 1,112,895,528 B (1.11 GB) | **0.40% (4.43 MB)** | **0 Bytes** |
 

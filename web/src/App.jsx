@@ -144,7 +144,7 @@ export default function App() {
       <section id="benchmarks" className="px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-3xl font-bold text-white">Verified Hugging Face Benchmarks</h2>
-          <p className="mt-2 mb-8 text-slate-400">Measured on Apple Silicon using Qwen/Qwen2.5-1.5B-Instruct.</p>
+          <p className="mt-2 mb-8 text-slate-400">Measured on Apple Silicon across distinct LLM architectures.</p>
           <div className="overflow-x-auto rounded-xl border border-slate-800">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-800 bg-slate-900/80 text-xs uppercase text-slate-400">
@@ -158,6 +158,22 @@ export default function App() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80">
+                <tr>
+                  <td className="px-6 py-4 font-medium text-white">Gemma-3-1B-IT</td>
+                  <td className="px-6 py-4 font-mono text-cyan-300">BF16 .safetensors</td>
+                  <td className="px-6 py-4">2.00 GB</td>
+                  <td className="px-6 py-4">1.42 GB</td>
+                  <td className="px-6 py-4 font-semibold text-emerald-400">28.96% (579.2 MB)</td>
+                  <td className="px-6 py-4 font-mono text-emerald-400">0 Bytes</td>
+                </tr>
+                <tr>
+                  <td className="px-6 py-4 font-medium text-white">Gemma-3-1B-IT</td>
+                  <td className="px-6 py-4 font-mono text-slate-300">Q4_K_M .gguf</td>
+                  <td className="px-6 py-4">806 MB</td>
+                  <td className="px-6 py-4">801 MB</td>
+                  <td className="px-6 py-4 text-slate-300">0.66% (5.30 MB)</td>
+                  <td className="px-6 py-4 font-mono text-emerald-400">0 Bytes</td>
+                </tr>
                 <tr>
                   <td className="px-6 py-4 font-medium text-white">Qwen2.5-1.5B-Instruct</td>
                   <td className="px-6 py-4 font-mono text-cyan-300">BF16 .safetensors</td>
