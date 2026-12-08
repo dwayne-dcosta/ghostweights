@@ -1,7 +1,9 @@
 # GhostWeights 👻⚖️
 
 [![GhostWeights CI](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml/badge.svg)](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml)
-[![Live Demo](https://shields.ioLive%20Demo-ghostweights.vercel.app-06b6d4)](https://ghostweights.vercel.app/) [![Sponsor](https://shields.ioSponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/dwayne-dcosta) [![License: MIT](https://shields.ioLicense-MIT-10b981)](LICENSE)
+[![Live Demo](https://shields.ioLive%20Demo-ghostweights.vercel.app-06b6d4)](https://ghostweights.vercel.app/) 
+[![Sponsor](https://shields.ioSponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/dwayne-dcosta) 
+[![License: MIT](https://shields.ioLicense-MIT-10b981)](LICENSE)
 
 **Zero-Footprint Ephemeral Runtime & Lossless Tensor Compressor for Edge & Containerized LLMs**
 
