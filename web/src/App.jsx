@@ -311,7 +311,7 @@ with load("model.gw") as model:
         <div className="mx-auto max-w-5xl space-y-4">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="font-medium text-slate-300">
-              &copy; {new Date().getFullYear()} Dwayne D&apos;Costa &bull; Released under the{" "}
+              &copy; {new Date().getFullYear()} Dwayne Dcosta &bull; Released under the{" "}
               <a
                 href="https://github.com"
                 target="_blank"
