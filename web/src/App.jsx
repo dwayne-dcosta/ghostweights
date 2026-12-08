@@ -18,7 +18,7 @@ export default function App() {
   const [selectedModel, setSelectedModel] = useState(SIM_MODELS[0]);
   const [simState, setSimState] = useState("idle");
 
-  const installCmd = 'go install github.com/dwayne-dcosta/ghostweights/cli@v1.1.0';
+  const installCmd = 'go install github.com/dwayne-dcosta/ghostweights/cli@v1.2.0';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(installCmd);
@@ -36,7 +36,7 @@ export default function App() {
               Ghost<span className="text-cyan-400">Weights</span>
             </span>
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-              v1.1.0
+              v1.2.0
             </span>
           </div>
           <div className="flex items-center gap-2.5">
