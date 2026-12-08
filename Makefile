@@ -1,7 +1,7 @@
 BINARY_NAME=ghostweights
 BIN_DIR=bin
 
-.PHONY: all build test clean
+.PHONY: all build test bench clean
 
 all: build
 
@@ -16,3 +16,6 @@ test:
 clean:
 	rm -rf $(BIN_DIR) *.gw
 	@echo "🧹 Cleaned build artifacts"
+
+bench: build
+	python3 benchmarks/bench.py

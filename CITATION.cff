@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "GhostWeights: Lossless BF16 Byte-Plane Compression and Zero-Persistence Ephemeral Tensor Streaming for Edge and Containerized LLMs"
+message: "If you use GhostWeights in your research or infrastructure, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Dcosta"
+    given-names: "Dwayne"
+    email: "dwayne68367@gmail.com"
+repository-code: "https://github.com/dwayne-dcosta/ghostweights"
+url: "https://ghostweights.vercel.app/"
+abstract: "GhostWeights is a zero-dependency Go runtime and Python SDK that slices BF16/FP16 checkpoints into 4MB indexed blocks (GW02), applies lossless byte-plane splitting for ~29% storage reduction, streams tensor slices in a bounded 64MB volatile RAM LRU cache, and executes an automated Ghost Wipe on process exit."
+keywords:
+  - "large-language-models"
+  - "lossless-compression"
+  - "bfloat16"
+  - "edge-ai"
+  - "zero-persistence"
+  - "golang"
+license: "MIT"
+version: "1.1.0"
+date-released: "2026-12-07"
