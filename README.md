@@ -1,6 +1,7 @@
 # GhostWeights 👻⚖️
 
 [![GhostWeights CI](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml/badge.svg)](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml)
+[![DOI](https://shields.io)](https://doi.org10.5281/zenodo.24976826)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-000000?style=flat&logo=vercel&logoColor=white)](https://ghostweights.vercel.app/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=flat&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/dwayne-dcosta)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -125,6 +126,7 @@ If you use GhostWeights in your research, benchmarks, or edge AI infrastructure,
   title        = {{GhostWeights}: Lossless {BF16} Byte-Plane Compression and Zero-Persistence Ephemeral Tensor Streaming for Edge and Containerized {LLMs}},
   year         = {2026},
   version      = {1.2.0},
-  url          = {https://github.com/dwayne-dcosta/ghostweights}
+  doi          = {10.5281/zenodo.24976827},
+  url          = {https://doi.org10.5281/zenodo.24976827}
 }
 ```
