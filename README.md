@@ -127,6 +127,6 @@ If you use GhostWeights in your research, benchmarks, or edge AI infrastructure,
   year         = {2026},
   version      = {1.2.0},
   doi          = {10.5281/zenodo.24976827},
-  url          = {https://doi.org10.5281/zenodo.24976827}
+  url          = {https://doi.org/10.5281/zenodo.24976827}
 }
 ```
