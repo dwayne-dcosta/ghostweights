@@ -42,3 +42,7 @@ bin/
 # Frontend build & dependencies
 node_modules/
 dist/
+
+dist/
+build/
+*.egg-info/
