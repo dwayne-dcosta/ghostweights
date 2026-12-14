@@ -144,7 +144,7 @@ If you use GhostWeights in your research, benchmarks, or edge AI infrastructure,
   author       = {Dwayne Dcosta},
   title        = {{GhostWeights}: Lossless {BF16} Byte-Plane Compression and Zero-Persistence Ephemeral Tensor Streaming for Edge and Containerized {LLMs}},
   year         = {2026},
-  version      = {1.2.0},
+  version      = {1.3.0},
   doi          = {10.5281/zenodo.24976827},
   url          = {https://doi.org/10.5281/zenodo.24976827}
 }

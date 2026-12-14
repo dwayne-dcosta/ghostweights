@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+cff-version: 1.3.0
 title: "GhostWeights: Lossless BF16 Byte-Plane Compression and Zero-Persistence Ephemeral Tensor Streaming for Edge and Containerized LLMs"
 message: "If you use GhostWeights in your research or infrastructure, please cite it using the metadata below."
 type: software
@@ -17,6 +17,6 @@ keywords:
   - "zero-persistence"
   - "golang"
 license: "MIT"
-version: "1.2.0"
+version: "1.3.0"
 doi: "10.5281/zenodo.24976827"
-date-released: "2026-12-08"
+date-released: "2026-12-14"
