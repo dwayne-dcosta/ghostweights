@@ -46,6 +46,7 @@ Tested across distinct LLM architectures (`BF16 .safetensors` and `Q4_K_M .gguf`
 | `Qwen2.5-1.5B-Instruct` | `Q4_K_M .gguf` | 1,117,320,736 B (1.12 GB) | 1,112,895,528 B (1.11 GB) | **0.40% (4.43 MB)** | **0 Bytes** |
 | `SmolLM2-360M-Instruct` | `BF16 .safetensors` | 723,674,912 B (724 MB) | 513,550,894 B (514 MB) | **29.04% (210.1 MB)** | **0 Bytes** |
 | `SmolLM2-360M-Instruct` | `Q4_K_M .gguf` | 270,590,880 B (271 MB) | 269,515,879 B (270 MB) | **0.40% (1.08 MB)** | **0 Bytes** |
+| `Llama-3.3-70B-Instruct` *(projected, 512 MiB sample)* | `BF16 .safetensors` | 141.00 GB | 96.80 GB | **31.35% (44.20 GB)** | **0 Bytes** |
 
 * **Constant ~64MB RAM Overhead:** The 16-block LRU cache (`16 × 4MB`) bounds memory overhead to ~64MB whether streaming a 1.5B or 70B+ parameter model (up to 16 PB theoretical ceiling).
 * **Lossless Byte-Plane Splitting:** Separates interleaved `BF16/FP16` exponent and mantissa bytes per 4MB chunk, delivering **~29% lossless compression** on floating-point tensors while falling back automatically on pre-quantized 4-bit GGUFs.
@@ -64,6 +65,12 @@ Measured on a 256 MiB (`64 x 4 MiB` blocks) `BF16` tensor volume (`make bench`):
 | **Residual NVMe Disk Footprint Post-Ghost-Wipe** | **0 Bytes** |
 
 ## CLI Toolkit
+
+### 0. Quick Install (`Go` & `Python`)
+```bash
+go install github.com/dwayne-dcosta/ghostweights/cmd/ghostweights@latest
+pip install ghostweights
+```
 
 ### 1. Build & Verify
 ```bash
@@ -99,6 +106,18 @@ with load("model.gw") as model:
     # Stream exact tensor byte slices directly from volatile RAM
     header_bytes = model.read_range(0, 4095)
 # Ghost Wipe triggers automatically here
+```
+
+### 4. Streaming Tensor Slices into PyTorch / `safetensors`
+```python
+import json, struct
+from ghostweights import load
+
+with load("model.gw") as model:
+    hlen = struct.unpack("<Q", model.read_range(0, 7))[0]
+    hdr = json.loads(model.read_range(8, 8 + hlen - 1))
+    s, e = hdr["model.embed_tokens.weight"]["data_offsets"]
+    raw = model.read_range(8 + hlen + s, 8 + hlen + e - 1)
 ```
 
 ## Cross-Platform Support
