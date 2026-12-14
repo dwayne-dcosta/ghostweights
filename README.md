@@ -1,7 +1,7 @@
 # GhostWeights 👻⚖️
 
 [![GhostWeights CI](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml/badge.svg)](https://github.com/dwayne-dcosta/ghostweights/actions/workflows/go.yml)
-[![PyPI Version](https://shields.io)](https://pypi.org/project/ghostweights/)
+[![PyPI version](https://img.shields.io/pypi/v/ghostweights?style=flat&logo=pypi&logoColor=white)](https://pypi.org/project/ghostweights/)
 [![DOI](https://zenodo.org/badge/github/1465613136.svg)](https://doi.org/10.5281/zenodo.24976826)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-000000?style=flat&logo=vercel&logoColor=white)](https://ghostweights.vercel.app/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=flat&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/dwayne-dcosta)
